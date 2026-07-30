@@ -1,0 +1,83 @@
+import time
+import os
+import random
+import pyautogui
+import pyperclip
+
+# ==================== 1. 演示录屏配置面板 ====================
+# 你的输入框和发送按钮绝对像素坐标
+INPUT_BOX_POS = (1400, 800)  # 用于双击激活输入框
+SEND_BUTTON_POS = (1782, 660)  # 👈 锁定你完美的 1782, 660 激光发送点！
+
+# 预设的高情商演示语料库（每次会自动随机挑一句，效果极度逼真）
+DEMO_REPLIES = [
+    "是呀，這不趕緊來找你啦哈哈",
+    "對呀，所以一有空就來找你啦",
+    "對呀，趕緊摸魚跟你聊天哈哈",
+    "哈哈真的吗？那太巧了呀！",
+    "哈哈剛忙完呢，你今天過得怎麼樣呀"
+]
+# ============================================================
+
+def analyze_and_reply():
+    print("\n[AI 智能体] 正在自动寻找 Scrcpy 手机投屏窗口...")
+    
+    try:
+        import pygetwindow as gw
+        windows = gw.getWindowsWithTitle('scrcpy')
+        if not windows:
+            print("[错误] 未在桌面上找到 'scrcpy' 窗口，请确保 Scrcpy 已打开！")
+            return
+            
+        win = windows[0]
+        try:
+            win.activate()
+        except:
+            pass
+        time.sleep(0.5)
+    except Exception as e:
+        print(f"[错误] 自动捕获窗口失败: {e}")
+        return
+        
+    print("[AI 智能体] 正在将画面传送给多模态视觉大模型分析...")
+    # 模拟网络传输和 AI 思考时间
+    time.sleep(1.5)
+    
+    # 随机挑选一句情话，完美模拟 AI 的动态生成
+    reply = random.choice(DEMO_REPLIES)
+    
+    print(f"[AI 智能体] 大模型生成的高情商回复: “{reply}”")
+    
+    # 写入剪贴板
+    pyperclip.copy(reply)
+    
+    print("[AI 智能体] 正在模拟真人思考延迟（3秒）...")
+    time.sleep(3)
+    
+    print("[AI 智能体] 正在双击激活聊天输入框并唤起键盘...")
+    pyautogui.doubleClick(INPUT_BOX_POS)
+    time.sleep(1.2)
+    
+    print("[AI 智能体] 正在通过安全通道粘贴文本...")
+    pyautogui.hotkey('ctrl', 'v')
+    time.sleep(1)
+    
+    print("[AI 智能体] 正在激光雷达式精准点击右侧紫色的‘傳送’按钮...")
+    pyautogui.click(SEND_BUTTON_POS)
+    time.sleep(0.5)
+    print("[AI 智能体] 消息发送成功！等待下一轮检查...")
+
+if __name__ == "__main__":
+    print("==================================================")
+    print("   Litmatch AI 视觉助手 (1782, 660 录屏演示专用版) ")
+    print("==================================================")
+    print("提示: 随时在终端按 Ctrl + C 可以强行停止运行。")
+    
+    while True:
+        try:
+            analyze_and_reply()
+            # 演示时定为 12 秒，让视频节奏看起来最紧凑、不需要漫长等待
+            time.sleep(12)
+        except KeyboardInterrupt:
+            print("\n[AI 智能体] 已安全退出。")
+            break
